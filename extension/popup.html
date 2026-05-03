@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=380" />
+  <link rel="stylesheet" href="popup.css" />
+  <title>InternTracker</title>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">
+      <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
+        <rect width="32" height="32" rx="8" fill="#185FA5"/>
+        <path d="M10 12h12M10 16h12M10 20h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>InternTracker</span>
+    </div>
+    <button id="settings-toggle" class="icon-btn" aria-label="Settings">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Settings panel -->
+  <div id="settings-panel" class="panel hidden">
+    <label for="api-url">App URL</label>
+    <input id="api-url" type="url" placeholder="http://localhost:3000" />
+    <label for="auth-token">Supabase Access Token</label>
+    <input id="auth-token" type="password" placeholder="Paste from your browser session" />
+    <p class="hint">Open your app, run <code>JSON.parse(localStorage.getItem('sb-YOUR_PROJECT-auth-token')).access_token</code> in DevTools to get this.</p>
+    <button id="save-settings" class="btn btn-outline">Save Settings</button>
+    <div id="settings-msg" class="msg"></div>
+  </div>
+
+  <!-- Login prompt -->
+  <div id="login-prompt" class="panel hidden">
+    <p class="empty-text">Connect your InternTracker account to save jobs.</p>
+    <p class="hint">Click the gear icon above to enter your API URL and auth token.</p>
+  </div>
+
+  <!-- No job detected -->
+  <div id="no-job" class="panel hidden">
+    <p class="empty-text">No job posting detected on this page.</p>
+    <p class="hint">Navigate to a Greenhouse or Lever job posting, then click this icon again.</p>
+  </div>
+
+  <!-- Job form -->
+  <div id="job-form" class="panel hidden">
+    <div class="source-badge" id="source-badge"></div>
+    <label for="company">Company</label>
+    <input id="company" type="text" placeholder="Company name" />
+    <label for="role">Role</label>
+    <input id="role" type="text" placeholder="Job title" />
+    <label for="description">Job Description</label>
+    <textarea id="description" rows="5" placeholder="Job description..."></textarea>
+    <input id="source-url" type="hidden" />
+    <button id="save-btn" class="btn btn-primary">Save to Tracker</button>
+    <div id="save-msg" class="msg"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
